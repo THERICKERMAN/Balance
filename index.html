@@ -239,19 +239,6 @@ document.addEventListener("click",function(e){
   else if(a==="theme"){S.theme=v;theme();save();render()}
   else if(a==="expj")dl("balance-sauvegarde-"+today()+".json",JSON.stringify(S,null,1),"application/json");
   else if(a==="expc")dl("balance-"+today()+".csv",csv(),"text/csv");
-  /* ADMIN:START */
-  else if(a==="adm"){if($("cd").value===(S.code||CODE)){adm=true;render()}else toast("Code incorrect")}
-  else if(a==="pq"||a==="pr"){var k=el.getAttribute("data-k"),R={sens:[1,10],maxp:[1,10]}[k];S[k]=Math.max(R[0],Math.min(R[1],S[k]+(a==="pr"?1:-1)));if(k==="maxp")pts=Math.min(pts,S.maxp);save();render()}
-  else if(a==="offm"||a==="offp"){S.off+=a==="offp"?1:-1;save();render()}
-  else if(a==="tog"){var k2=el.getAttribute("data-k");S[k2]=!S[k2];save();refresh()}
-  else if(a==="demo"){demo();save();render();toast("Données ajoutées")}
-  else if(a==="demox"){S.items=S.items.filter(function(x){return !x.demo});save();render()}
-  else if(a==="setcode"){var nc=$("nc2").value.trim();if(nc){S.code=nc;save();toast("Code modifié")}}
-  else if(a==="admx"){adm=false;mode="";render()}
-  else if(a==="next"){S.off++;save();toast("Jour suivant ✓");render()}
-  else if(a==="reset"){mode="reset";render()}
-  else if(a==="resetok"){S.items=[];S.off=0;S.jk=0;S.jd=[];mode="";save();render()}
-  /* ADMIN:END */
 });
 document.addEventListener("change",function(e){
   var t=e.target;
